@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { background:#07030f; color:#e2e8f0; overflow-x:hidden; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(34,211,238,.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,255,.14) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 30%, black 20%, transparent 78%);
+}
+
+.scanlines::after {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+  background:repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
+}
+
+.neon-text { text-shadow:0 0 8px #22d3ee,0 0 24px rgba(34,211,238,.6); }
+.pixel-btn { image-rendering:pixelated; border:2px solid #22d3ee; box-shadow:4px 4px 0 #a855f7; transition:.18s; }
+.pixel-btn:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #f0f,0 0 18px #22d3ee; }
+.card-glow { border:1px solid rgba(34,211,238,.35); background:rgba(10,6,25,.72); backdrop-filter:blur(8px); }
+.card-glow:hover { border-color:#f0f; box-shadow:0 0 24px rgba(255,0,255,.25); }
+.fade-in { animation:fade .45s ease both; }
+@keyframes fade { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
